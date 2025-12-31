@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Special Gift 🎁</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px 10px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 20px;
+      cursor: pointer;
+      background: linear-gradient(45deg,#ff3cac,#784ba0,#2b86c5);
+      color:white;
+    }
+    input {
+      padding: 12px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: 2px solid white;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<h1 id="title">Press Start 🎉</h1>
+<button onclick="start()">Start</button>
+
+<script>
+function start() {
+  document.body.innerHTML = `
+    <h2>Enter Your Name 💫</h2>
+    <input id="name" placeholder="Your Name">
+    <br>
+    <button onclick="gift()">Next</button>
+  `;
+}
+
+function gift() {
+  let name = document.getElementById("name").value || "Friend";
+  document.body.innerHTML = `
+    <h1>🎁 Surprise for ${name} 🎁</h1>
+    <p>🎇 Fireworks! 🎆</p>
+    <button onclick="message()">Next</button>
+  `;
+}
+
+function message() {
+  document.body.innerHTML = `
+    <h2>Hey ${document.getElementById("name")?.value || "Friend"} ❤️</h2>
+    <p>This gift was made especially for you!</p>
+  `;
+}
+</script>
+
+</body>
+</html>
